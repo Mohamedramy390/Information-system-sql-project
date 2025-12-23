@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>JOIN Demonstrations</h2>
+    <div class="join-nav">
+        <a href="{{ url_for('joins', type='INNER') }}" class="{{ 'active' if current_type == 'INNER' else '' }}">INNER
+            JOIN</a>
+        <a href="{{ url_for('joins', type='LEFT') }}" class="{{ 'active' if current_type == 'LEFT' else '' }}">LEFT
+            JOIN</a>
+        <a href="{{ url_for('joins', type='RIGHT') }}" class="{{ 'active' if current_type == 'RIGHT' else '' }}">RIGHT
+            JOIN (Emulated)</a>
+        <a href="{{ url_for('joins', type='FULL') }}" class="{{ 'active' if current_type == 'FULL' else '' }}">FULL
+            OUTER JOIN (Emulated)</a>
+    </div>
+
+    <div
+        style="background: #f9fafb; padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem; font-family: monospace; font-size: 0.9rem;">
+        {% if current_type == 'INNER' %}
+        SELECT Students.Name, Departments.DeptName <br>
+        FROM Students <br>
+        <strong>INNER JOIN</strong> Departments ON Students.DeptID = Departments.DeptID
+        {% elif current_type == 'LEFT' %}
+        SELECT Students.Name, Departments.DeptName <br>
+        FROM Students <br>
+        <strong>LEFT JOIN</strong> Departments ON Students.DeptID = Departments.DeptID
+        {% elif current_type == 'RIGHT' %}
+        SELECT Students.Name, Departments.DeptName <br>
+        FROM Departments <br>
+        <strong>LEFT JOIN</strong> Students ON Departments.DeptID = Students.DeptID<br>
+        Note: SQLite does not support RIGHT JOIN directly.
+        {% elif current_type == 'FULL' %}
+        (LEFT JOIN) UNION (LEFT JOIN with IS NULL)<br>
+        Note: SQLite does not support FULL OUTER JOIN directly.
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Department Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row[0] if row[0] else 'NULL' }}</td>
+                <td>{{ row[1] if row[1] else 'NULL' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2">No results</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

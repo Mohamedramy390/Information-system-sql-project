@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Advanced Search & Filters (WHERE Clauses)</h2>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+
+        <!-- LIKE -->
+        <form action="{{ url_for('search') }}" method="get"
+            style="border: 1px solid #eee; padding: 1rem; border-radius: 0.5rem;">
+            <input type="hidden" name="type" value="LIKE">
+            <label><strong>LIKE</strong> (Name search)</label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <input type="text" name="value" placeholder="e.g. Al" required>
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
+        <!-- BETWEEN -->
+        <form action="{{ url_for('search') }}" method="get"
+            style="border: 1px solid #eee; padding: 1rem; border-radius: 0.5rem;">
+            <input type="hidden" name="type" value="BETWEEN">
+            <label><strong>BETWEEN</strong> (GPA Range)</label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <input type="text" name="value" placeholder="e.g. 2.0,3.5" required>
+                <button type="submit">Filter</button>
+            </div>
+        </form>
+
+        <!-- IN -->
+        <form action="{{ url_for('search') }}" method="get"
+            style="border: 1px solid #eee; padding: 1rem; border-radius: 0.5rem;">
+            <input type="hidden" name="type" value="IN">
+            <label><strong>IN</strong> (Dept IDs)</label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <input type="text" name="value" placeholder="e.g. 1,2" required>
+                <button type="submit">Filter</button>
+            </div>
+        </form>
+
+        <!-- IS NULL -->
+        <form action="{{ url_for('search') }}" method="get"
+            style="border: 1px solid #eee; padding: 1rem; border-radius: 0.5rem;">
+            <input type="hidden" name="type" value="IS_NULL">
+            <label><strong>IS NULL</strong></label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <button type="submit">Find Students with No Dept</button>
+            </div>
+        </form>
+
+        <!-- AND Demo -->
+        <form action="{{ url_for('search') }}" method="get"
+            style="border: 1px solid #eee; padding: 1rem; border-radius: 0.5rem;">
+            <input type="hidden" name="type" value="AND">
+            <label><strong>AND</strong> (GPA &gt; 3.0 AND DeptID = ?)</label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <input type="number" name="value" placeholder="Dept ID" required>
+                <button type="submit">Filter</button>
+            </div>
+        </form>
+
+        <!-- OR Demo -->
+        <form action="{{ url_for('search') }}" method="get"
+            style="border: 1px solid #eee; padding: 1rem; border-radius: 0.5rem;">
+            <input type="hidden" name="type" value="OR">
+            <label><strong>OR</strong> (DeptID = ? OR GPA &gt; 3.8)</label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                <input type="number" name="value" placeholder="Dept ID" required>
+                <button type="submit">Filter</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Distinct Demo -->
+    <div style="margin-bottom: 2rem;">
+        <h3>DISTINCT Demo: Unique GPAs found</h3>
+        <p>
+            {% for row in distinct_gpas %}
+            <span
+                style="background: #e5e7eb; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-family: monospace;">{{
+                row['GPA'] }}</span>
+            {% endfor %}
+        </p>
+    </div>
+
+    {% if results is not none %}
+    <h3>Search Results</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>GPA</th>
+                <th>DeptID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in results %}
+            <tr>
+                <td>{{ student['StudentID'] }}</td>
+                <td>{{ student['Name'] }}</td>
+                <td>{{ student['GPA'] }}</td>
+                <td>{{ student['DeptID'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="text-align: center;">No results found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+{% endblock %}

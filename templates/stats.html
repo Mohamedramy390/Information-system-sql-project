@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="margin-bottom: 2rem;">Database Statistics (Aggregate Functions)</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.student_count }}</div>
+        <div class="stat-label">Total Students (COUNT)</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ "%.2f"|format(stats.avg_gpa) }}</div>
+        <div class="stat-label">Average GPA (AVG)</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.max_gpa }}</div>
+        <div class="stat-label">Highest GPA (MAX)</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.min_gpa }}</div>
+        <div class="stat-label">Lowest GPA (MIN)</div>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 3rem;">
+    <h3>SQL Queries Used</h3>
+    <pre style="background: #f3f4f6; padding: 1rem; border-radius: 0.5rem; overflow-x: auto;">
+SELECT COUNT(*) FROM Students;
+SELECT AVG(GPA) FROM Students;
+SELECT MAX(GPA) FROM Students;
+SELECT MIN(GPA) FROM Students;
+    </pre>
+</div>
+{% endblock %}

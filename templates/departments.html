@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <!-- List Section -->
+    <div class="card">
+        <h2>Departments List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept in departments %}
+                <tr>
+                    <td>{{ dept['DeptID'] }}</td>
+                    <td>{{ dept['DeptName'] }}</td>
+                    <td>{{ dept['Location'] }}</td>
+                    <td>
+                        <form action="{{ url_for('departments') }}" method="post">
+                            <input type="hidden" name="delete_id" value="{{ dept['DeptID'] }}">
+                            <button type="submit" class="delete"
+                                style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Form Section -->
+    <div class="card">
+        <h2>Add Department</h2>
+        <form action="{{ url_for('departments') }}" method="post">
+            <div>
+                <label>Department Name</label>
+                <input type="text" name="name" required style="width: 100%;">
+            </div>
+
+            <div>
+                <label>Location/Building</label>
+                <input type="text" name="location" style="width: 100%;">
+            </div>
+
+            <button type="submit" style="width: 100%;">Add Department</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

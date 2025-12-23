@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="text-align: center; padding: 4rem 2rem;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary);">University Database System</h1>
+    <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
+        A comprehensive demonstration of SQL concepts including CRUD operations, advanced filtering, joins, and
+        aggregations.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{{ url_for('students') }}"
+            style="background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">Manage
+            Students</a>
+        <a href="{{ url_for('stats') }}"
+            style="background: white; color: var(--primary); border: 2px solid var(--primary); padding: 1rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">View
+            Statistics</a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+    <div class="card">
+        <h3>📊 SQL Concepts Implemented</h3>
+        <ul style="color: var(--text-muted); line-height: 1.6;">
+            <li><strong>CRUD:</strong> Full Insert, Update, Delete support</li>
+            <li><strong>Joins:</strong> Inner, Left, Right (emulated), Full Outer (emulated)</li>
+            <li><strong>Filtering:</strong> LIKE, BETWEEN, IN, IS NULL, AND/OR</li>
+            <li><strong>Aggregates:</strong> COUNT, AVG, MAX, MIN</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>🛠 Tech Stack</h3>
+        <ul style="color: var(--text-muted); line-height: 1.6;">
+            <li><strong>Backend:</strong> Python Flask</li>
+            <li><strong>Database:</strong> SQLite3</li>
+            <li><strong>Frontend:</strong> HTML5, CSS3 (Custom Design)</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
